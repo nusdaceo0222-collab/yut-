@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ユンノリ体験</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, #fff7df 0%, #f3dfb8 45%, #d9b77c 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic",
+      "Noto Sans JP", Arial, sans-serif;
+    text-align: center;
+    color: #3b2412;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 680px;
+    background: rgba(255, 250, 238, 0.92);
+    border-radius: 28px;
+    padding: 26px 18px 22px;
+    box-shadow: 0 16px 40px rgba(79, 45, 17, 0.25);
+    border: 2px solid rgba(122, 74, 34, 0.25);
+  }
+
+  h1 {
+    margin: 4px 0 6px;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: #76512b;
+  }
+
+  .stage {
+    position: relative;
+    height: 340px;
+    margin: 8px auto 18px;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at center, rgba(255,255,255,0.65), rgba(255,239,203,0.35)),
+      linear-gradient(145deg, #e7c991, #c99b58);
+    border: 3px solid #9b642d;
+    overflow: hidden;
+    box-shadow: inset 0 4px 14px rgba(255,255,255,0.55),
+                inset 0 -8px 18px rgba(93,55,18,0.18);
+  }
+
+  .floor-text {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    font-size: 13px;
+    color: rgba(77,45,18,0.45);
+  }
+
+  #yutArea {
+    position: absolute;
+    inset: 0;
+  }
+
+  .yut {
+    width: 44px;
+    height: 158px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease-out, left 0.35s ease-out, top 0.35s ease-out;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    backface-visibility: hidden;
+    border: 3px solid #5c3517;
+    box-shadow: 4px 8px 12px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+
+  /* 앞면: 평평한 윷 */
+  .front {
+    background:
+      linear-gradient(90deg,
+        #d89643 0%,
+        #f5c97b 18%,
+        #ffd994 50%,
+        #e5a85b 82%,
+        #a9662b 100%);
+  }
+
+  .front::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    width: 7px;
+    height: 130px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.22);
+  }
+
+  /* 뒷면: X 세 개 */
+  .back {
+    background:
+      linear-gradient(90deg,
+        #6f3e1d 0%,
+        #9b5d2d 25%,
+        #b7773b 50%,
+        #8a4d24 78%,
+        #5d3217 100%);
+    transform: rotateX(180deg);
+  }
+
+  .x {
+    position: absolute;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    transform: translateX(-50%);
+  }
+
+  .x:nth-child(1) { top: 24px; }
+  .x:nth-child(2) { top: 64px; }
+  .x:nth-child(3) { top: 104px; }
+
+  .x::before,
+  .x::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 0;
+    width: 5px;
+    height: 30px;
+    border-radius: 4px;
+    background: #fff3d2;
+  }
+
+  .x::before { transform: rotate(45deg); }
+  .x::after { transform: rotate(-45deg); }
+
+  .showFront { transform: rotateX(0deg); }
+  .showBack { transform: rotateX(180deg); }
+
+  .rolling {
+    animation: rollYut 1.35s cubic-bezier(.18,.76,.28,1.05);
+  }
+
+  @keyframes rollYut {
+    0% {
+      transform: translate(-50%, -50%) rotateX(0deg) rotateZ(0deg) scale(1);
+    }
+    18% {
+      transform: translate(-70%, -82%) rotateX(210deg) rotateZ(38deg) scale(1.05);
+    }
+    36% {
+      transform: translate(-40%, -24%) rotateX(430deg) rotateZ(-26deg) scale(0.98);
+    }
+    54% {
+      transform: translate(-62%, -76%) rotateX(650deg) rotateZ(24deg) scale(1.04);
+    }
+    72% {
+      transform: translate(-48%, -34%) rotateX(860deg) rotateZ(-16deg) scale(1);
+    }
+    100% {
+      transform: translate(-50%, -50%) rotateX(1080deg) rotateZ(0deg) scale(1);
+    }
+  }
+
+  button {
+    width: 78%;
+    max-width: 280px;
+    padding: 16px 18px;
+    font-size: 22px;
+    font-weight: bold;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #8f5427, #633415);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #3d210e, 0 12px 20px rgba(0,0,0,0.2);
+  }
+
+  button:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #3d210e, 0 6px 12px rgba(0,0,0,0.18);
+  }
+
+  button:disabled {
+    opacity: 0.65;
+  }
+
+  #result {
+    margin-top: 22px;
+    font-size: 34px;
+    font-weight: 900;
+    min-height: 48px;
+  }
+
+  .guide {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #71502b;
+    line-height: 1.6;
+  }
+
+  .small {
+    font-size: 12px;
+    color: #8a6842;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 380px) {
+    .app { min-height: 620px; padding: 20px 14px; }
+    .stage { height: 300px; }
+    .yut { width: 38px; height: 142px; }
+    h1 { font-size: 24px; }
+    #result { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>韓国の伝統遊び<br>「ユンノリ」</h1>
+  <p class="subtitle">ボタンを押すと、4本のユッが転がります</p>
+
+  <div class="stage">
+    <div id="yutArea"></div>
+    <div class="floor-text">YUTNORI</div>
+  </div>
+
+  <button id="throwBtn" onclick="throwYut()">投げる</button>
+
+  <div id="result">結果：－</div>
+
+  <div class="guide">
+    平らな面＝表 ／ Xが3つある面＝裏<br>
+    ト・ケ・コル・ユッ・モの結果が出ます。
+  </div>
+  <div class="small">スマホのカカオトークリンクでそのまま体験できます。</div>
+</div>
+
+<script>
+const yutArea = document.getElementById("yutArea");
+const resultBox = document.getElementById("result");
+const throwBtn = document.getElementById("throwBtn");
+
+let yuts = [];
+
+const finalPositions = [
+  { left: "23%", top: "51%", z: "-18deg" },
+  { left: "42%", top: "45%", z: "10deg" },
+  { left: "60%", top: "53%", z: "-8deg" },
+  { left: "77%", top: "47%", z: "17deg" }
+];
+
+function createYuts() {
+  yutArea.innerHTML = "";
+  yuts = [];
+
+  for (let i = 0; i < 4; i++) {
+    const yut = document.createElement("div");
+    yut.className = "yut";
+
+    yut.innerHTML = `
+      <div class="face front"></div>
+      <div class="face back">
+        <div class="x"></div>
+        <div class="x"></div>
+        <div class="x"></div>
+      </div>
+    `;
+
+    yut.style.left = finalPositions[i].left;
+    yut.style.top = finalPositions[i].top;
+    yut.style.transform = `translate(-50%, -50%) rotateX(0deg) rotateZ(${finalPositions[i].z})`;
+
+    yutArea.appendChild(yut);
+    yuts.push(yut);
+  }
+}
+
+function throwYut() {
+  throwBtn.disabled = true;
+  resultBox.textContent = "投げています...";
+
+  const results = [];
+
+  yuts.forEach((yut, index) => {
+    yut.classList.remove("rolling");
+
+    yut.style.left = "50%";
+    yut.style.top = "38%";
+    yut.style.transform = "translate(-50%, -50%) rotateX(0deg) rotateZ(0deg)";
+
+    void yut.offsetWidth;
+
+    setTimeout(() => {
+      yut.classList.add("rolling");
+    }, index * 80);
+
+    setTimeout(() => {
+      yut.classList.remove("rolling");
+
+      const isFront = Math.random() < 0.5;
+      results[index] = isFront ? "front" : "back";
+
+      yut.style.left = finalPositions[index].left;
+      yut.style.top = finalPositions[index].top;
+
+      const faceAngle = isFront ? 0 : 180;
+      yut.style.transform =
+        `translate(-50%, -50%) rotateX(${faceAngle}deg) rotateZ(${finalPositions[index].z})`;
+
+      if (results.filter(Boolean).length === 4) {
+        showResult(results);
+        throwBtn.disabled = false;
+      }
+    }, 1350 + index * 140);
+  });
+}
+
+function showResult(results) {
+  const frontCount = results.filter(r => r === "front").length;
+
+  let name = "";
+  let desc = "";
+
+  if (frontCount === 1) {
+    name = "ト";
+    desc = "1マス";
+  } else if (frontCount === 2) {
+    name = "ケ";
+    desc = "2マス";
+  } else if (frontCount === 3) {
+    name = "コル";
+    desc = "3マス";
+  } else if (frontCount === 4) {
+    name = "ユッ";
+    desc = "4マス・もう一度";
+  } else if (frontCount === 0) {
+    name = "モ";
+    desc = "5マス・もう一度";
+  }
+
+  resultBox.textContent = `結果：${name}（${desc}）`;
+}
+
+createYuts();
+</script>
+
+</body>
+</html>
